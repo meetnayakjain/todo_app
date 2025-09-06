@@ -1,9 +1,11 @@
 const express = require('express');
-const {createTodo} = require("./types")
+const {createTodo,updateTodo} = require("./types")
 const {todo} = require("./db")
+const cors = require ("cors")
 const app = express()
 
 app.use(express.json())
+app.use(cors())
 
 app.post('/todo', async (req,res)=> {
     const createPayload = req.body
@@ -17,7 +19,7 @@ app.post('/todo', async (req,res)=> {
     await todo.create({
         title: createPayload.title,
         description: createPayload.description,
-        completed: False
+        completed: false
     })
     res.json({
         msg: "Todo Created"
@@ -40,7 +42,7 @@ app.put('/completed', async (req,res)=> {
         })
         return;
     }
-    await todo.update({
+    await todo.updateOne({
         _id: req.body.id
     }, {
         completed : true
@@ -50,4 +52,6 @@ app.put('/completed', async (req,res)=> {
     })
 })
 
-app.listen (3000)
+app.listen(3000, () => {
+    console.log("🚀 Server running at http://localhost:3000");
+});

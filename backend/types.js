@@ -1,8 +1,8 @@
 const z = require("zod")
 
 const createTodo = z.object ({
-    Title: z.string(),
-    Description: z.string()
+    title: z.string(),
+    description: z.string()
 })
 
 const updateTodo = z.object({
