@@ -23,7 +23,8 @@ export function CreateTodo() {
 
         <button style={{
             padding: 10,
-            margin: 10
+            margin: 10,
+            marginLeft: 50 
         }} onClick={() => {
                 fetch("http://localhost:3000/todo", {
                     method: "POST",
